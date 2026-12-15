@@ -319,3 +319,58 @@ textarea.control { resize: vertical; min-height: 82px; }
   .workspace { padding: 20px 16px; }
   .main-layout, .charts-grid, .two-cols { grid-template-columns: 1fr; }
 }
+@keyframes cardRise {
+  from { opacity: 0; transform: translateY(16px) scale(0.98); filter: blur(4px); }
+  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+
+@keyframes floatSoft {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+.panel, .kpi-pill {
+  animation: cardRise 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1), border-color 220ms ease, box-shadow 240ms ease;
+}
+
+.panel:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 32px -8px rgba(0, 0, 0, 0.28);
+}
+
+.avatar-frame svg, .avatar-frame img, .avatar-frame video {
+  animation: floatSoft 4s ease-in-out infinite;
+}
+@keyframes cardRise {
+  from { opacity: 0; transform: translateY(18px) scale(0.98); filter: blur(4px); }
+  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+
+@keyframes floatSoft {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+.panel, .kpi-pill {
+  animation: cardRise 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1), border-color 220ms ease, box-shadow 240ms ease;
+}
+
+.kpi-pill:nth-child(1) { animation-delay: 40ms; }
+.kpi-pill:nth-child(2) { animation-delay: 90ms; }
+.kpi-pill:nth-child(3) { animation-delay: 140ms; }
+.avatar-card { animation-delay: 100ms; }
+.content-stack > .panel:nth-child(1) { animation-delay: 160ms; }
+.charts-grid > .panel:nth-child(1) { animation-delay: 220ms; }
+.charts-grid > .panel:nth-child(2) { animation-delay: 280ms; }
+.content-stack > .panel:nth-child(3) { animation-delay: 340ms; }
+
+.panel:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 32px -8px rgba(0, 0, 0, 0.28);
+}
+
+.avatar-frame svg, .avatar-frame img, .avatar-frame video {
+  animation: floatSoft 4s ease-in-out infinite;
+}

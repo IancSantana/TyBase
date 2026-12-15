@@ -1,22 +1,24 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TyDados — Dados e Aula</title>
+  <title>TyBase — Dados e Aula</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./src/css/styles.css" />
 </head>
 <body data-theme="claro" data-accent="azul" data-font="normal">
+  <div class="ambient-glow" aria-hidden="true"></div>
+
   <div class="app-shell">
     <aside class="sidebar">
       <div class="brand-box">
         <div class="brand-badge">Ty</div>
         <div>
-          <div class="brand-name">TyDados</div>
-          <div class="brand-sub">Apoio ao professor</div>
+          <div class="brand-name">TyBase</div>
+          <div class="brand-sub">Inteligência ao professor</div>
         </div>
       </div>
 
@@ -44,7 +46,7 @@
         <select id="selectAluno" class="control"></select>
       </div>
 
-      <div class="gadget-box">
+      <div class="gadget-box spotlight-card">
         <div class="gadget-title">Visual da tela</div>
         <div class="field-group">
           <label class="field-label" for="selectTema">Fundo</label>
@@ -52,7 +54,7 @@
             <option value="claro">Claro (padrão)</option>
             <option value="creme">Papel suave</option>
             <option value="lousa">Lousa verde</option>
-            <option value="escuro">Escuro</option>
+            <option value="escuro">Estúdio escuro</option>
           </select>
         </div>
         <div class="grid-2 compact-gap">
@@ -77,37 +79,37 @@
     </aside>
 
     <main class="workspace">
-      <!-- PÁGINA 1: ALUNO E GRÁFICOS -->
       <section id="homepage" class="page-view active">
         <div class="page-stack">
-          <header class="page-header">
+          <header class="page-header reveal" style="--i: 0">
             <div>
+              <span class="eyebrow">PAINEL PEDAGÓGICO</span>
               <h2>Painel do Aluno</h2>
               <p class="subtitle">Veja onde o aluno vai bem, onde precisa de ajuda e o que muda na sua aula.</p>
             </div>
             <div class="kpi-strip">
-              <div class="kpi-pill">
+              <div class="kpi-pill spotlight-card">
                 <span class="kpi-label">Turma</span>
                 <strong id="alunoTurmaBadge">-</strong>
               </div>
-              <div class="kpi-pill">
+              <div class="kpi-pill spotlight-card">
                 <span class="kpi-label">Matérias</span>
-                <strong id="alunoQtdMaterias">-</strong>
+                <strong id="alunoQtdMaterias" class="mono">-</strong>
               </div>
-              <div class="kpi-pill accent">
-                <span class="kpi-label">Média</span>
-                <strong id="alunoMediaGeral">-</strong>
+              <div class="kpi-pill accent spotlight-card">
+                <span class="kpi-label">Média Geral</span>
+                <strong id="alunoMediaGeral" class="mono">-</strong>
               </div>
             </div>
           </header>
 
           <div class="main-layout">
-            <article class="panel avatar-card">
+            <article class="panel avatar-card spotlight-card reveal" style="--i: 1">
               <div class="avatar-frame">
                 <div id="avatarVisual"></div>
               </div>
               <h3 id="alunoNomeTitulo" class="avatar-title">-</h3>
-              <p class="muted-sm">Avatar padrão do aluno</p>
+              <p class="muted-sm">Avatar do aluno</p>
 
               <div class="field-group text-left">
                 <label class="field-label" for="selectAvatar">Trocar personagem</label>
@@ -121,34 +123,34 @@
             </article>
 
             <div class="content-stack">
-              <article class="panel">
+              <article class="panel spotlight-card reveal" style="--i: 2">
                 <div class="panel-head">
                   <h3>Matérias do aluno</h3>
-                  <span class="muted-sm">Toque em uma matéria para ver detalhes</span>
+                  <span class="muted-sm">Clique em uma matéria para filtrar</span>
                 </div>
                 <div id="materiasList" class="subjects-grid"></div>
               </article>
 
               <div class="charts-grid">
-                <article class="panel">
+                <article class="panel spotlight-card reveal" style="--i: 3">
                   <div class="panel-head">
                     <h3 id="detalheMateriaTitulo">Notas por assunto</h3>
                   </div>
                   <div id="subtopicosBars" class="bars-list"></div>
                 </article>
 
-                <article class="panel">
+                <article class="panel spotlight-card reveal" style="--i: 4">
                   <div class="panel-head">
-                    <h3>Situação por assunto (Pizza)</h3>
+                    <h3>Situação por assunto</h3>
                   </div>
                   <div id="graficoPizzaBox" class="pie-wrap"></div>
                 </article>
               </div>
 
-              <article class="panel">
+              <article class="panel spotlight-card reveal" style="--i: 5">
                 <div class="panel-head">
                   <h3>O que fazer na aula</h3>
-                  <span class="muted-sm">Baseado nas notas e no plano atual</span>
+                  <span class="muted-sm">Cruzamento entre notas e plano atual</span>
                 </div>
                 <div id="traducaoInsights" class="insights-stack"></div>
               </article>
@@ -157,18 +159,18 @@
         </div>
       </section>
 
-      <!-- PÁGINA 2: NOVO ALUNO -->
       <section id="cadastroPage" class="page-view">
         <div class="page-stack">
-          <header class="page-header">
+          <header class="page-header reveal" style="--i: 0">
             <div>
+              <span class="eyebrow">CADASTRO RÁPIDO</span>
               <h2>Cadastrar Aluno</h2>
               <p class="subtitle">Preencha os dados do aluno sem precisar subir planilha.</p>
             </div>
           </header>
 
           <div class="two-cols">
-            <article class="panel form-stack">
+            <article class="panel form-stack spotlight-card reveal" style="--i: 1">
               <h3>Dados básicos</h3>
               <div class="grid-2">
                 <div class="field-group span-2">
@@ -196,7 +198,7 @@
                 </div>
                 <div class="field-group span-2">
                   <label class="field-label" for="cadObs">Observações importantes</label>
-                  <textarea id="cadObs" rows="2" class="control" placeholder="Ex.: Tem dificuldade em geometria, gosta de contas visuais..."></textarea>
+                  <textarea id="cadObs" rows="2" class="control" placeholder="Ex.: Tem dificuldade em geometria, gosta de exemplos visuais..."></textarea>
                 </div>
               </div>
 
@@ -232,10 +234,10 @@
               <button id="btnSalvarAlunoMateria" type="button" class="btn btn-ghost full">Guardar matéria no aluno</button>
               <div id="materiasVinculadasPreview" class="muted-sm">Nenhuma matéria adicionada ainda.</div>
 
-              <button id="btnSalvarAlunoCompleto" type="button" class="btn btn-primary full">Salvar aluno</button>
+              <button id="btnSalvarAlunoCompleto" type="button" class="btn btn-primary btn-magnetic full">Salvar aluno</button>
             </article>
 
-            <article class="panel">
+            <article class="panel spotlight-card reveal" style="--i: 2">
               <div class="panel-head">
                 <h3>Alunos salvos</h3>
               </div>
@@ -245,18 +247,18 @@
         </div>
       </section>
 
-      <!-- PÁGINA 3: PLANO DE AULA -->
       <section id="secondpage" class="page-view">
         <div class="page-stack">
-          <header class="page-header">
+          <header class="page-header reveal" style="--i: 0">
             <div>
+              <span class="eyebrow">DOCUMENTO DOCENTE</span>
               <h2>Plano de Aula</h2>
               <p class="subtitle">Escreva do seu jeito e baixe pronto em Word ou PDF com o cabeçalho da escola.</p>
             </div>
           </header>
 
           <div class="two-cols">
-            <article class="panel form-stack">
+            <article class="panel form-stack spotlight-card reveal" style="--i: 1">
               <h3>Cabeçalho da escola</h3>
               <div class="grid-2">
                 <input id="cabEscola" class="control" placeholder="Escola" />
@@ -283,13 +285,13 @@
               </div>
 
               <div class="btn-row">
-                <button id="btnAtualizarPlano" type="button" class="btn btn-primary">Atualizar painel</button>
+                <button id="btnAtualizarPlano" type="button" class="btn btn-primary btn-magnetic">Atualizar painel</button>
                 <button id="btnExportarWord" type="button" class="btn btn-ghost">Baixar Word (.doc)</button>
                 <button id="btnExportarPdf" type="button" class="btn btn-ghost">Salvar PDF</button>
               </div>
             </article>
 
-            <article class="panel">
+            <article class="panel spotlight-card reveal" style="--i: 2">
               <div class="panel-head">
                 <h3>Como vai ficar o documento</h3>
               </div>
@@ -299,18 +301,18 @@
         </div>
       </section>
 
-      <!-- PÁGINA 4: SIGLAS E PLANILHAS (SIMPLES) -->
       <section id="tradutorpage" class="page-view">
         <div class="page-stack">
-          <header class="page-header">
+          <header class="page-header reveal" style="--i: 0">
             <div>
+              <span class="eyebrow">GLOSSÁRIO ESCOLAR</span>
               <h2>Siglas e Planilhas</h2>
               <p class="subtitle">Ensine o que significa cada sigla curta da sua planilha para não precisar adivinhar depois.</p>
             </div>
           </header>
 
           <div class="two-cols">
-            <article class="panel form-stack">
+            <article class="panel form-stack spotlight-card reveal" style="--i: 1">
               <h3>Cadastrar uma sigla nova</h3>
               <div class="grid-2">
                 <div class="field-group">
@@ -322,7 +324,7 @@
                   <input id="novoSignificado" class="control" placeholder="Ex.: Prova Diagnóstica 1" />
                 </div>
               </div>
-              <button id="btnAdicionarRegra" type="button" class="btn btn-primary">Adicionar sigla</button>
+              <button id="btnAdicionarRegra" type="button" class="btn btn-primary btn-magnetic">Adicionar sigla</button>
 
               <div class="section-sep"></div>
 
@@ -333,7 +335,7 @@
               <div id="resultadoTesteTraducao" class="insights-stack"></div>
             </article>
 
-            <article class="panel">
+            <article class="panel spotlight-card reveal" style="--i: 2">
               <div class="panel-head">
                 <h3>Siglas já conhecidas</h3>
                 <span class="muted-sm">Base + suas regras</span>
