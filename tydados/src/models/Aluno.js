@@ -24,12 +24,13 @@ export class MateriaDesempenho {
 }
 
 export class Aluno {
-    constructor({ id, nome, turma, genero = 'F', avatarId = 'fem-01', materias = [] }) {
+    constructor({ id, nome, turma, genero = 'F', avatarId = 'fem-01', obs = '', materias = [] }) {
         this.id = id;
         this.nome = nome;
         this.turma = turma;
         this.genero = genero;
         this.avatarId = avatarId;
+        this.obs = obs;
         this.materias = materias.map((m) => (m instanceof MateriaDesempenho ? m : new MateriaDesempenho(m.codigo, m.nome, m.media, m.frequencia, m.subtopicos)));
     }
     get mediaGeral() {

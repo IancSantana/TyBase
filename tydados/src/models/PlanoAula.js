@@ -1,8 +1,8 @@
 ﻿export class CabecalhoInstitucional {
     constructor({
-        escola = 'Escola Estadual Modelo', rede = 'Secretaria de Educacao / MEC',
-        professor = 'Prof(a). Titular', disciplina = 'Matematica', turma = '8o Ano B',
-        periodo = '1o Bimestre / 2026', cargaHoraria = '4h/aula', codigoBncc = 'EF08MA19'
+        escola = 'Escola Estadual Modelo', rede = 'Secretaria de Educação / MEC',
+        professor = 'Prof(a). Titular', disciplina = 'Matemática', turma = '8º Ano B',
+        periodo = '1º Bimestre / 2026', cargaHoraria = '4h/aula', codigoBncc = 'EF08MA19'
     } = {}) {
         Object.assign(this, { escola, rede, professor, disciplina, turma, periodo, cargaHoraria, codigoBncc });
     }

@@ -2,10 +2,10 @@
     constructor(storageKey = 'tydados_glossario_v1') {
         this.storageKey = storageKey;
         this.dicionarioBase = {
-            MAT: 'Matematica', PORT: 'Lingua Portuguesa', HIST: 'Historia', GEO: 'Geografia',
-            CIEN: 'Ciencias', BIO: 'Biologia', FIS: 'Fisica', QUI: 'Quimica',
-            GEOM: 'Geometria', ALG: 'Algebra', INTERP: 'Interpretacao de Texto', GRAM: 'Gramatica',
-            AV1: 'Avaliacao 1', AV2: 'Avaliacao 2', REC: 'Recuperacao', F: 'Falta', FJ: 'Falta Justificada'
+            MAT: 'Matemática', PORT: 'Língua Portuguesa', HIST: 'História', GEO: 'Geografia',
+            CIEN: 'Ciências', BIO: 'Biologia', FIS: 'Física', QUI: 'Química',
+            GEOM: 'Geometria', ALG: 'Álgebra', INTERP: 'Interpretação de Texto', GRAM: 'Gramática',
+            AV1: 'Avaliação 1', AV2: 'Avaliação 2', REC: 'Recuperação', F: 'Falta', FJ: 'Falta Justificada'
         };
         this.regrasPersonalizadas = this.carregarRegras();
     }
