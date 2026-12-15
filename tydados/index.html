@@ -1,0 +1,80 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TyDados — Tradutor de Dados Escolares</title>
+  <link rel="stylesheet" href="src/css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-dot"></span><h1>TyDados</h1><small>Tradutor Escolar &amp; Plano de Aula</small></div>
+    <nav class="nav-tabs">
+      <button class="tab-btn active" data-page="homepage">1. Painel do Aluno</button>
+      <button class="tab-btn" data-page="secondpage">2. Plano de Aula (Word/PDF)</button>
+      <button class="tab-btn" data-page="tradutorpage">3. Dicionario &amp; Importacao</button>
+    </nav>
+    <div><label for="selectAluno">Aluno: </label><select id="selectAluno"></select></div>
+  </header>
+  <main class="container">
+    <section id="homepage" class="page active">
+      <div class="home-grid">
+        <aside class="card avatar-panel">
+          <div class="avatar-header"><span id="alunoTurmaBadge" class="badge"></span><span id="alunoMediaGeral" class="badge badge-accent"></span></div>
+          <div class="avatar-stage"><div id="avatarVisual"></div></div>
+          <h2 id="alunoNomeTitulo"></h2>
+          <p class="muted">Avatar visual padrao (5F / 5M)</p>
+          <label for="selectAvatar">Personagem: </label><select id="selectAvatar"></select>
+        </aside>
+        <div class="analytics-column">
+          <div class="card"><div class="section-header"><h3>Desempenho por Materia</h3><span class="muted">Clique para detalhar</span></div><div id="materiasList" class="materias-grid"></div></div>
+          <div class="details-row">
+            <div class="card"><h3 id="detalheMateriaTitulo"></h3><div id="subtopicosBars" class="bars-container"></div></div>
+            <div class="card"><h3>Traducao para o Plano de Aula</h3><div id="traducaoInsights" class="insights-list"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="secondpage" class="page">
+      <div class="editor-grid">
+        <div class="card">
+          <h3>1. Cabecalho Institucional</h3>
+          <div class="form-grid">
+            <input id="cabEscola" placeholder="Escola" /><input id="cabRede" placeholder="Rede / MEC" />
+            <input id="cabProfessor" placeholder="Professor(a)" /><input id="cabDisciplina" placeholder="Disciplina" />
+            <input id="cabTurma" placeholder="Turma" /><input id="cabPeriodo" placeholder="Periodo" />
+            <input id="cabCarga" placeholder="Carga Horaria" /><input id="cabBncc" placeholder="Codigo BNCC" />
+          </div>
+          <button id="btnSalvarCabecalho" class="btn btn-secondary">Salvar Cabecalho</button>
+          <hr class="divider" />
+          <h3>2. Plano de Aula Livre</h3>
+          <input id="planoTema" class="full-input" placeholder="Tema da aula" />
+          <textarea id="planoConteudo" rows="9" placeholder="Escreva livremente..."></textarea>
+          <div class="actions-bar">
+            <button id="btnAtualizarPlano" class="btn btn-primary">Atualizar e Traduzir</button>
+            <button id="btnExportarWord" class="btn btn-secondary">Baixar Word (.doc)</button>
+            <button id="btnExportarPdf" class="btn btn-secondary">Gerar PDF</button>
+          </div>
+        </div>
+        <div class="card"><h3>Pre-visualizacao Oficial</h3><div id="planoPreview" class="paper-preview"></div></div>
+      </div>
+    </section>
+    <section id="tradutorpage" class="page">
+      <div class="editor-grid">
+        <div class="card">
+          <h3>Nova Abreviacao</h3>
+          <div class="form-grid"><input id="novaSigla" placeholder="Sigla (ex.: AP_DIAG)" /><input id="novoSignificado" placeholder="Significado" /></div>
+          <button id="btnAdicionarRegra" class="btn btn-primary">Salvar Regra</button>
+          <hr class="divider" />
+          <h3>Testar Siglas</h3>
+          <input id="testeSiglasInput" class="full-input" placeholder="Ex.: MAT, GEOM, AP_DIAG" />
+          <button id="btnTestarTraducao" class="btn btn-secondary">Traduzir</button>
+          <div id="resultadoTesteTraducao" class="insights-list" style="margin-top:12px;"></div>
+        </div>
+        <div class="card"><h3>Glossario Ativo</h3><div id="listaGlossario" class="glossary-list"></div></div>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
